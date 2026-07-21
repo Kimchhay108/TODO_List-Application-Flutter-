@@ -1,52 +1,34 @@
-# Project 1: Task Management (To-Do List) Mobile App (SQLite)
+# Task Management App
 
-A professional task management mobile application built with Flutter and Dart, utilizing the GetX Pattern architecture and local SQLite storage for state management and data persistence.
+A task management mobile application built with Flutter, GetX, and local SQLite storage.
 
-## Key Features Developed
-* **CRUD Operations**: Complete task lifecycle management (create, read, update, delete, toggle completion states).
-* **SQLite Database Storage**: Local data storage and persistent data management via a raw SQLite database helper layer.
-* **GetX State Management**: Reactive controller bindings mapping input controls, database records, and screen states in real-time.
-* **Interactive UI/UX**: Custom onboarding, dynamic home dashboards (with progress percentage rings and priority filter groups), and calendar date selectors.
-* **Tested & Bug-Free**: Conforms to standard Dart static analysis rules with zero linting warnings.
+## Features
 
----
+- **Task Management**: Create, edit, update, and delete tasks.
+- **Priority Levels**: Organize tasks by priority (Critical, High, Medium, Low).
+- **Date & Status Filters**: View tasks scheduled for today and filter by completion status.
+- **Analytics & Statistics**: Track productivity progress and completion rates.
+- **Dark Mode Support**: Seamless toggle between light and dark themes.
 
-## High-Fidelity UI Screens Ported
+## Tech Stack
 
-### 1. Welcome Onboarding Screen
-* Sleek welcome UI with horizontal list slider items describing app capabilities.
-* Animated and interactive "Let's Start" navigation trigger.
+- **Flutter & Dart**
+- **State Management**: GetX
+- **Local Storage**: `sqflite` (SQLite)
+- **Navigation**: GetX Routing
 
-### 2. Home Dashboard Screen
-* Dynamic circular progress ring displaying real-time daily task completion percentage.
-* Horizontal scrollable view containing active "In Progress" tasks.
-* Grouped categories mapping tasks to priority levels.
+## Setup & Run
 
-### 3. Today's Tasks Screen
-* Scrollable 5-day calendar date picker selector (calculates date values surrounding today).
-* Status filter tabs ("All", "To do", "In Progress", "Completed") for real-time task views.
-* Interactive checkboxes for instant completion toggles.
-
-### 4. Add/Edit Task Screen
-* Input project cards using borderless form inputs.
-* Dropdown bottom-sheet list for selecting priority levels.
-* Date picker calendar dialog interface.
-* Danger zone delete block in edit mode.
-
----
-
-## Technical Architecture
-
-```mermaid
-graph TD
-  UI[Views / Screens] -->|GetX Reactive Binding| Controller[GetX Controllers]
-  Controller -->|Request CRUD Actions| DB[DatabaseHelper SQLite]
-  DB -->|Read/Write Raw Records| SQLite[(SQLite Storage)]
-  SQLite -->|Expose Models| Controller
-  Controller -->|Notify UI Updates| UI
-```
-
-* **Framework**: Flutter SDK (Dart)
-* **Design Pattern**: GetX Pattern (Views, Controllers, Bindings, Routes, Providers)
-* **Local Database**: `sqflite` (relational SQL data layout)
-* **Routing**: GetX Named Route Navigator
+1. Make sure Flutter SDK is installed.
+2. Clone this repository:
+   ```bash
+   git clone https://github.com/Kimchhay108/TODO_List-Application-Flutter-.git
+   ```
+3. Install dependencies:
+   ```bash
+   flutter pub get
+   ```
+4. Run the app:
+   ```bash
+   flutter run
+   ```
