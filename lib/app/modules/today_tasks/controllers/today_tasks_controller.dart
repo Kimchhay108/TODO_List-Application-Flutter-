@@ -78,7 +78,6 @@ class TodayTasksController extends GetxController {
   }
 
   Future<void> toggleTaskStatus(Task task, bool isCompleted) async {
-    // Optimistic UI Update: change status instantly in memory list
     final idx = tasks.indexWhere((t) => t.id == task.id);
     if (idx != -1) {
       tasks[idx] = Task(

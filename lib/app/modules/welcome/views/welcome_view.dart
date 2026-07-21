@@ -16,8 +16,6 @@ class WelcomeView extends GetView<WelcomeController> {
       body: Stack(
         children: [
           _buildDecorativeCircles(),
-
-          // Main Responsive Content
           SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -52,9 +50,6 @@ class WelcomeView extends GetView<WelcomeController> {
     );
   }
 
-  // --- Widget Builders ---
-
-  // Gradient Background Decorative Circles
   Widget _buildDecorativeCircles() {
     return Stack(
       children: [
@@ -87,7 +82,6 @@ class WelcomeView extends GetView<WelcomeController> {
     );
   }
 
-  // Central Illustration Vector Layout
   Widget _buildCentralIllustration(ThemeData theme, TextTheme textTheme) {
     final isDark = theme.brightness == Brightness.dark;
 
@@ -97,7 +91,6 @@ class WelcomeView extends GetView<WelcomeController> {
         height: 300,
         child: Stack(
           children: [
-            // Central mock task card
             Positioned(
               left: 80,
               top: 40,
@@ -143,8 +136,6 @@ class WelcomeView extends GetView<WelcomeController> {
                 ),
               ),
             ),
-
-            // Floating Badges & Icons
             Positioned(
               left: 51,
               top: 172,
@@ -215,8 +206,6 @@ class WelcomeView extends GetView<WelcomeController> {
                 ),
               ),
             ),
-
-            // Decorative Dots
             Positioned(
               left: 222,
               top: 276,
@@ -253,7 +242,6 @@ class WelcomeView extends GetView<WelcomeController> {
     );
   }
 
-  // Heading & Subheading Content Blocks
   Widget _buildTextContent(TextTheme textTheme) {
     return Column(
       children: [
@@ -283,7 +271,6 @@ class WelcomeView extends GetView<WelcomeController> {
     );
   }
 
-  // "Let's Start" Navigation Button
   Widget _buildStartButton() {
     return GestureDetector(
       onTap: () {
@@ -318,8 +305,6 @@ class WelcomeView extends GetView<WelcomeController> {
       ),
     );
   }
-
-  // --- Helpers ---
 
   Widget _buildGradientCircle(double size, List<Color> colors) {
     final baseColor = colors[0];

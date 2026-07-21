@@ -21,7 +21,6 @@ class TaskFormView extends GetView<TaskFormController> {
             _buildHeaderTitle(textTheme),
             _buildNotificationIcon(textTheme),
 
-            // Scrollable Form Inputs Column
             Positioned(
               left: 22,
               top: 76,
@@ -54,9 +53,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // --- Widget Builders ---
-
-  // Decorative Background Circles
   Widget _buildDecorativeCircles() {
     return Stack(
       children: [
@@ -94,7 +90,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Header Navigation Back Arrow
   Widget _buildBackButton(TextTheme textTheme) {
     return Positioned(
       left: 12,
@@ -116,7 +111,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Centered Header Title
   Widget _buildHeaderTitle(TextTheme textTheme) {
     return Positioned(
       left: 0,
@@ -136,7 +130,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Notification Icon Dot
   Widget _buildNotificationIcon(TextTheme textTheme) {
     return Positioned(
       right: 22,
@@ -166,10 +159,8 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Task Priority Selection Container Trigger
   Widget _buildPrioritySelector(BuildContext context, ThemeData theme, TextTheme textTheme) {
     return Obx(() {
-      // Current Priority Setup
       final curPriority = controller.priority.value;
       Color priorityColor = const Color(0xFFFFD02D);
       Color priorityBgColor = const Color(0xFFFFF6D4);
@@ -269,7 +260,6 @@ class TaskFormView extends GetView<TaskFormController> {
     });
   }
 
-  // Task Name Input Field Container
   Widget _buildTaskNameInput(ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -330,7 +320,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Task Description Input Box
   Widget _buildDescriptionInput(ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -387,7 +376,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Date box display
   Widget _buildStartDateBox(ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -449,7 +437,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Due Date Selector Box
   Widget _buildEndDateBox(BuildContext context, ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -526,7 +513,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Delete Task Option (Danger Zone)
   Widget _buildDangerZone(ThemeData theme, TextTheme textTheme) {
     if (!controller.isEditMode) {
       return const SizedBox.shrink();
@@ -569,7 +555,7 @@ class TaskFormView extends GetView<TaskFormController> {
                 confirmTextColor: Colors.white,
                 buttonColor: const Color(0xFFFF5E79),
                 onConfirm: () {
-                  Get.back(); // close dialog
+                  Get.back();
                   if (controller.editingTask?.id != null) {
                     controller.deleteTask(controller.editingTask!.id!);
                   }
@@ -602,7 +588,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Create/Update Submit Button
   Widget _buildSubmitButton() {
     return Positioned(
       left: 22,
@@ -643,7 +628,6 @@ class TaskFormView extends GetView<TaskFormController> {
     );
   }
 
-  // Helper Methods
   Widget _buildGradientCircle(double size, List<Color> colors) {
     final baseColor = colors[0];
     return Container(
@@ -744,7 +728,7 @@ class TaskFormView extends GetView<TaskFormController> {
     return GestureDetector(
       onTap: () {
         controller.priority.value = priorityVal;
-        Get.back(); // close bottom sheet
+        Get.back();
       },
       child: Obx(() {
         final isSelected = controller.priority.value == priorityVal;

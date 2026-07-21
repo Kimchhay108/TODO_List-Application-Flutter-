@@ -10,7 +10,6 @@ class EditProfileView extends GetView<ProfileController> {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
 
-    // Trigger start editing to pre-fill the form controllers
     controller.startEditing();
 
     return Scaffold(
@@ -21,7 +20,6 @@ class EditProfileView extends GetView<ProfileController> {
           _buildBackButton(textTheme),
           _buildHeaderTitle(textTheme),
 
-          // Scrollable inputs column
           Positioned(
             left: 22,
             top: 76,
@@ -43,9 +41,6 @@ class EditProfileView extends GetView<ProfileController> {
     );
   }
 
-  // --- Widget Builders ---
-
-  // Gradient Decorative Background Circles
   Widget _buildDecorativeCircles() {
     return Stack(
       children: [
@@ -83,7 +78,6 @@ class EditProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Back Button Navigation Icon
   Widget _buildBackButton(TextTheme textTheme) {
     return Positioned(
       left: 12,
@@ -108,7 +102,6 @@ class EditProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Pinned Header Title
   Widget _buildHeaderTitle(TextTheme textTheme) {
     return Positioned(
       left: 0,
@@ -128,7 +121,6 @@ class EditProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Main Form Card
   Widget _buildInputCard(ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -213,7 +205,6 @@ class EditProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Save changes submit button
   Widget _buildSaveButton() {
     return Positioned(
       left: 22,
@@ -253,7 +244,6 @@ class EditProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Helpers
   Widget _buildGradientCircle(double size, List<Color> colors) {
     final baseColor = colors[0];
     return Container(

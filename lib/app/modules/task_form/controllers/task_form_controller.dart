@@ -12,7 +12,7 @@ class TaskFormController extends GetxController {
   final title = ''.obs;
   final description = ''.obs;
   final dueDate = ''.obs;
-  final priority = 3.obs; // Defaults to Medium Priority (3)
+  final priority = 3.obs;
 
   @override
   void onInit() {

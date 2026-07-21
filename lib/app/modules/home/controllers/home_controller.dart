@@ -61,7 +61,6 @@ class HomeController extends GetxController {
     fetchTasks();
   }
 
-  // Calculated properties for dynamic Figma UI mapping
   double get completionPercentage {
     if (tasks.isEmpty) return 0.0;
     final completed = tasks.where((t) => t.isCompleted == 1).length;
@@ -74,7 +73,6 @@ class HomeController extends GetxController {
   List<PriorityGroup> get priorityGroups {
     final groups = <PriorityGroup>[];
 
-    // Group 1: Critical (Priority 5)
     final criticalTasks = tasks.where((t) => t.priority == 5).toList();
     groups.add(PriorityGroup(
       priority: 5,
@@ -85,7 +83,6 @@ class HomeController extends GetxController {
       backgroundColor: const Color(0xFFFFE4F2),
     ));
 
-    // Group 2: High (Priority 4)
     final highTasks = tasks.where((t) => t.priority == 4).toList();
     groups.add(PriorityGroup(
       priority: 4,
@@ -96,7 +93,6 @@ class HomeController extends GetxController {
       backgroundColor: const Color(0xFFEDE4FF),
     ));
 
-    // Group 3: Medium (Priority 3)
     final mediumTasks = tasks.where((t) => t.priority == 3).toList();
     groups.add(PriorityGroup(
       priority: 3,
@@ -107,7 +103,6 @@ class HomeController extends GetxController {
       backgroundColor: const Color(0xFFFFE6D4),
     ));
 
-    // Group 4: Low (Priority 1 & 2)
     final lowTasks = tasks.where((t) => t.priority <= 2).toList();
     groups.add(PriorityGroup(
       priority: 2,
@@ -127,5 +122,3 @@ class HomeController extends GetxController {
     return completed / list.length;
   }
 }
-
-

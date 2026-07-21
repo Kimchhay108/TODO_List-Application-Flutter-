@@ -21,7 +21,6 @@ class ProfileView extends GetView<ProfileController> {
           _buildHeaderTitle(textTheme),
           _buildNotificationIcon(textTheme),
 
-          // Scrollable Content Positioned below Pinned Header and above Bottom Nav Bar
           Positioned(
             left: 0,
             top: 76,
@@ -57,9 +56,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // --- Widget Builders ---
-
-  // Gradient Decorative Background Circles
   Widget _buildDecorativeCircles() {
     return Stack(
       children: [
@@ -97,7 +93,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Pinned Header Back Button
   Widget _buildBackButton(TextTheme textTheme) {
     return Positioned(
       left: 12,
@@ -119,7 +114,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Pinned Header Title
   Widget _buildHeaderTitle(TextTheme textTheme) {
     return Positioned(
       left: 0,
@@ -139,7 +133,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Pinned Header Notification Icon
   Widget _buildNotificationIcon(TextTheme textTheme) {
     return Positioned(
       right: 22,
@@ -169,7 +162,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Premium Avatar Section with Double Gradient Border rings
   Widget _buildAvatarSection(ThemeData theme, TextTheme textTheme) {
     return Column(
       children: [
@@ -237,7 +229,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Dashboard Stats/Metrics Grid Row
   Widget _buildStatsRow(ThemeData theme, TextTheme textTheme) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -294,7 +285,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Section Label Header
   Widget _buildSectionHeader(TextTheme textTheme, String title) {
     return Text(
       title.toUpperCase(),
@@ -308,7 +298,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Details Header with Navigation click
   Widget _buildDetailsHeader(TextTheme textTheme) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -336,7 +325,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Personal Information Card Widget
   Widget _buildPersonalDetailsCard(ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -414,7 +402,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Preference Settings Card Widget (Interactive Switches)
   Widget _buildPreferencesCard(ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -491,7 +478,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Premium Logout Outline Button
   Widget _buildLogoutButton() {
     return GestureDetector(
       onTap: () {
@@ -503,7 +489,7 @@ class ProfileView extends GetView<ProfileController> {
           confirmTextColor: Colors.white,
           buttonColor: const Color(0xFFFF5E79),
           onConfirm: () {
-            Get.back(); // close dialog
+            Get.back();
             Get.offAllNamed(Routes.WELCOME);
           },
         );
@@ -531,7 +517,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Bottom Navigation Bar Layout
   Widget _buildBottomNavigationBar(ThemeData theme, TextTheme textTheme) {
     final inactiveColor = textTheme.titleSmall?.color?.withValues(alpha: 0.5) ?? Colors.grey;
 
@@ -571,7 +556,7 @@ class ProfileView extends GetView<ProfileController> {
                     Get.offNamed(Routes.TODAY_TASKS);
                   },
                 ),
-                const SizedBox(width: 44), // Space for central FAB
+                const SizedBox(width: 44),
                 IconButton(
                   icon: Icon(Icons.bar_chart_rounded, color: inactiveColor, size: 24),
                   onPressed: () {
@@ -586,7 +571,6 @@ class ProfileView extends GetView<ProfileController> {
             ),
           ),
 
-          // Central Floating Action Button (FAB)
           Positioned(
             bottom: 36,
             child: GestureDetector(
@@ -620,7 +604,6 @@ class ProfileView extends GetView<ProfileController> {
     );
   }
 
-  // Helper Gradient Circles
   Widget _buildGradientCircle(double size, List<Color> colors) {
     final baseColor = colors[0];
     return Container(

@@ -5,7 +5,6 @@ class ProfileController extends GetxController {
   final isDarkMode = false.obs;
   final isNotificationsEnabled = true.obs;
 
-  // --- Personal details state ---
   final name = 'Livia Vaccaro'.obs;
   final email = 'livia.vaccaro@example.com'.obs;
   final role = 'Project Coordinator'.obs;
@@ -14,7 +13,6 @@ class ProfileController extends GetxController {
 
   final isEditingDetails = false.obs;
 
-  // Controllers for text editing
   late TextEditingController nameController;
   late TextEditingController emailController;
   late TextEditingController roleController;
@@ -52,7 +50,6 @@ class ProfileController extends GetxController {
     isNotificationsEnabled.value = value;
   }
 
-  // --- Personal details actions ---
   void startEditing() {
     nameController.text = name.value;
     emailController.text = email.value;

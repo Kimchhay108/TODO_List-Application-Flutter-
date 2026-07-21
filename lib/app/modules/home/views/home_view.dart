@@ -18,7 +18,6 @@ class HomeView extends GetView<HomeController> {
         children: [
           _buildDecorativeCircles(),
 
-          // Scrollable Main Content
           Positioned.fill(
             child: SafeArea(
               child: ListView(
@@ -35,7 +34,7 @@ class HomeView extends GetView<HomeController> {
                   _buildTaskGroupsHeader(textTheme),
                   const SizedBox(height: 16),
                   _buildTaskGroupsList(theme, textTheme),
-                  const SizedBox(height: 90), // Offset to avoid navigation bar overlap
+                  const SizedBox(height: 90),
                 ],
               ),
             ),
@@ -47,9 +46,6 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // --- Widget Builders ---
-
-  // Gradient Decorative Background Circles
   Widget _buildDecorativeCircles() {
     return Stack(
       children: [
@@ -87,7 +83,6 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // Profile Header Row
   Widget _buildProfileHeader(TextTheme textTheme) {
     return Row(
       children: [
@@ -138,7 +133,6 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // Today's Progress Banner Card
   Widget _buildProgressCard() {
     return Container(
       width: double.infinity,
@@ -196,7 +190,6 @@ class HomeView extends GetView<HomeController> {
             ),
           ),
           const SizedBox(width: 16),
-          // Dynamic Progress Wheel
           SizedBox(
             width: 76,
             height: 76,
@@ -232,7 +225,6 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // In Progress Header Label
   Widget _buildInProgressHeader(ThemeData theme, TextTheme textTheme) {
     return Row(
       children: [
@@ -271,7 +263,6 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // In Progress Horizontal Scroll List
   Widget _buildInProgressList(ThemeData theme, TextTheme textTheme) {
     return Obx(() {
       if (controller.isLoading.value) {
@@ -315,7 +306,6 @@ class HomeView extends GetView<HomeController> {
     });
   }
 
-  // Task Groups Header
   Widget _buildTaskGroupsHeader(TextTheme textTheme) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -347,7 +337,6 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // Task Groups list Column
   Widget _buildTaskGroupsList(ThemeData theme, TextTheme textTheme) {
     return Obx(() {
       if (controller.isLoading.value) {
@@ -387,7 +376,6 @@ class HomeView extends GetView<HomeController> {
     });
   }
 
-  // Bottom Navigation Bar Layout
   Widget _buildBottomNavigationBar(ThemeData theme, TextTheme textTheme) {
     final inactiveColor = textTheme.titleSmall?.color?.withValues(alpha: 0.5) ?? Colors.grey;
 
@@ -417,7 +405,7 @@ class HomeView extends GetView<HomeController> {
               children: [
                 const IconButton(
                   icon: Icon(Icons.home_rounded, color: Color(0xFF5F33E1), size: 24),
-                  onPressed: null, // Already Home
+                  onPressed: null,
                 ),
                 IconButton(
                   icon: Icon(Icons.folder_rounded, color: inactiveColor, size: 24),
@@ -425,7 +413,7 @@ class HomeView extends GetView<HomeController> {
                     Get.toNamed(Routes.TODAY_TASKS);
                   },
                 ),
-                const SizedBox(width: 44), // Space for central FAB
+                const SizedBox(width: 44),
                 IconButton(
                   icon: Icon(Icons.bar_chart_rounded, color: inactiveColor, size: 24),
                   onPressed: () {
@@ -442,7 +430,6 @@ class HomeView extends GetView<HomeController> {
             ),
           ),
 
-          // Central FAB (Create Task trigger)
           Positioned(
             bottom: 36,
             child: GestureDetector(
@@ -498,8 +485,7 @@ class HomeView extends GetView<HomeController> {
   Widget _buildInProgressCard(Task task, int index, ThemeData theme, TextTheme textTheme) {
     final isEven = index % 2 == 0;
     final isDark = theme.brightness == Brightness.dark;
-    
-    // Choose softer colors that work well in dark mode
+
     final bgColor = isDark
         ? (isEven ? const Color(0xFF1E2D4A) : const Color(0xFF33231F))
         : (isEven ? const Color(0xFFE6F3FF) : const Color(0xFFFFE8E1));

@@ -29,9 +29,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // --- Widget Builders ---
-
-  // Gradient Decorative Background Circles
   Widget _buildDecorativeCircles() {
     return Stack(
       children: [
@@ -69,7 +66,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Back Button Navigation Icon
   Widget _buildBackButton(TextTheme textTheme) {
     return Positioned(
       left: 12,
@@ -91,7 +87,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Pinned Header Title
   Widget _buildHeaderTitle(TextTheme textTheme) {
     return Positioned(
       left: 0,
@@ -111,7 +106,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Notification Icon Dot
   Widget _buildNotificationIcon(TextTheme textTheme) {
     return Positioned(
       right: 22,
@@ -141,7 +135,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Horizontal 5-Day Selection Calendar Row
   Widget _buildCalendarDaysRow(ThemeData theme, TextTheme textTheme) {
     return Positioned(
       left: 22,
@@ -216,7 +209,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Filter selection badges (All, To Do, In Progress, Completed)
   Widget _buildFilterBarRow(ThemeData theme, TextTheme textTheme) {
     return Positioned(
       left: 22,
@@ -239,7 +231,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Vertical tasks scroll list
   Widget _buildTasksList(ThemeData theme, TextTheme textTheme) {
     final isDark = theme.brightness == Brightness.dark;
 
@@ -311,7 +302,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Bottom Navigation Bar Layout
   Widget _buildBottomNavigationBar(ThemeData theme, TextTheme textTheme) {
     final inactiveColor = textTheme.titleSmall?.color?.withValues(alpha: 0.5) ?? Colors.grey;
 
@@ -347,9 +337,9 @@ class TodayTasksView extends GetView<TodayTasksController> {
                 ),
                 const IconButton(
                   icon: Icon(Icons.folder_rounded, color: Color(0xFF5F33E1), size: 24),
-                  onPressed: null, // Already here
+                  onPressed: null,
                 ),
-                const SizedBox(width: 44), // Space for central FAB
+                const SizedBox(width: 44),
                 IconButton(
                   icon: Icon(Icons.bar_chart_rounded, color: inactiveColor, size: 24),
                   onPressed: () {
@@ -366,7 +356,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
             ),
           ),
 
-          // Central FAB (Add Task)
           Positioned(
             bottom: 36,
             child: GestureDetector(
@@ -400,7 +389,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
     );
   }
 
-  // Helpers
   Widget _buildGradientCircle(double size, List<Color> colors) {
     final baseColor = colors[0];
     return Container(
@@ -465,7 +453,6 @@ class TodayTasksView extends GetView<TodayTasksController> {
   }
 }
 
-// Local stateful widget for checkboxes (setState logic)
 class TaskItemWidget extends StatefulWidget {
   final Task task;
   final ThemeData theme;
@@ -498,7 +485,6 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
   @override
   void didUpdateWidget(covariant TaskItemWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Sync state if widget object properties change (e.g. background fetch)
     _isCompleted = widget.task.isCompleted == 1;
   }
 
@@ -506,7 +492,6 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
   Widget build(BuildContext context) {
     final isDark = widget.theme.brightness == Brightness.dark;
 
-    // Get color themes for priority types
     Color priorityColor = const Color(0xFFFFD02D);
     Color priorityBgColor = const Color(0xFFFFF6D4);
     if (widget.task.priority == 5) {
@@ -546,7 +531,6 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Checkbox toggle
           GestureDetector(
             onTap: () {
               setState(() {
@@ -578,12 +562,10 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
           ),
           const SizedBox(width: 14),
 
-          // Task details
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Priority Badge
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
@@ -602,7 +584,6 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
                 ),
                 const SizedBox(height: 8),
 
-                // Title
                 GestureDetector(
                   onTap: widget.onTap,
                   child: Text(
@@ -620,7 +601,6 @@ class _TaskItemWidgetState extends State<TaskItemWidget> {
                 ),
                 const SizedBox(height: 6),
 
-                // Description
                 Text(
                   widget.task.description.isEmpty ? 'No description' : widget.task.description,
                   style: TextStyle(

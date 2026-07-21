@@ -14,16 +14,12 @@ class AnalyticsController extends GetxController {
   final tasks = <Task>[].obs;
   final isLoading = false.obs;
 
-  // Stats observables
   final totalTasks = 0.obs;
   final completedTasks = 0.obs;
   final activeTasks = 0.obs;
   final completionRate = 0.0.obs;
 
-  // Chart data (completed tasks by weekday)
-  final weeklyData = <double>[0, 0, 0, 0, 0, 0, 0].obs; // Mon - Sun
-
-  // Priority group stats
+  final weeklyData = <double>[0, 0, 0, 0, 0, 0, 0].obs;
   final priorityStats = <PriorityStat>[].obs;
 
   @override
@@ -62,10 +58,8 @@ class AnalyticsController extends GetxController {
       if (task.isCompleted == 1) {
         try {
           final date = DateTime.parse(task.dueDate);
-          // weekday is 1 for Mon, 7 for Sun
           daysCounts[date.weekday - 1] += 1.0;
         } catch (_) {
-          // Fallback if parsing fails
           daysCounts[DateTime.now().weekday - 1] += 1.0;
         }
       }
@@ -77,7 +71,6 @@ class AnalyticsController extends GetxController {
   void _calculatePriorityStats() {
     final stats = <PriorityStat>[];
 
-    // Priority levels matching our app priorities
     final priorities = [
       {'val': 5, 'name': 'Critical Priority'},
       {'val': 4, 'name': 'High Priority'},

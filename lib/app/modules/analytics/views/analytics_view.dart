@@ -20,7 +20,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
           _buildHeaderTitle(textTheme),
           _buildNotificationIcon(textTheme),
 
-          // Scrollable Insights Content
           Positioned(
             left: 0,
             top: 76,
@@ -51,9 +50,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // --- Widget Builders ---
-
-  // Gradient Decorative Background Circles
   Widget _buildDecorativeCircles() {
     return Stack(
       children: [
@@ -91,7 +87,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // Pinned Header Back Button
   Widget _buildBackButton(TextTheme textTheme) {
     return Positioned(
       left: 12,
@@ -113,7 +108,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // Pinned Header Title
   Widget _buildHeaderTitle(TextTheme textTheme) {
     return Positioned(
       left: 0,
@@ -133,7 +127,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // Pinned Header Notification Icon
   Widget _buildNotificationIcon(TextTheme textTheme) {
     return Positioned(
       right: 22,
@@ -163,7 +156,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // Overview Progress Card with Circular Completion Rate
   Widget _buildOverviewCard() {
     return Container(
       width: double.infinity,
@@ -220,7 +212,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
               ),
             ),
             const SizedBox(width: 16),
-            // Circular Progress Indicator
             SizedBox(
               width: 84,
               height: 84,
@@ -281,7 +272,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // Custom Weekly Achievements Bar Chart
   Widget _buildWeeklyChartCard(ThemeData theme, TextTheme textTheme) {
     return Container(
       width: double.infinity,
@@ -305,7 +295,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
           );
         }
 
-        // Find the maximum value in weeklyData to scale heights
         double maxVal = 1.0;
         for (var val in controller.weeklyData) {
           if (val > maxVal) {
@@ -328,13 +317,11 @@ class AnalyticsView extends GetView<AnalyticsController> {
               ),
             ),
             const SizedBox(height: 24),
-            // Chart Graphic
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: List.generate(7, (index) {
                 final val = controller.weeklyData[index];
-                // Calculate responsive bar height (up to 110 pixels max)
                 final height = (val / maxVal) * 110 + 10;
 
                 return Column(
@@ -371,7 +358,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // Section Header Label
   Widget _buildSectionHeader(TextTheme textTheme, String title) {
     return Text(
       title.toUpperCase(),
@@ -385,7 +371,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // List of Priority Group completion metrics
   Widget _buildPriorityBreakdownList(ThemeData theme, TextTheme textTheme) {
     final isDark = theme.brightness == Brightness.dark;
 
@@ -421,7 +406,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
         children: List.generate(controller.priorityStats.length, (index) {
           final stat = controller.priorityStats[index];
 
-          // Determine Theme colors depending on priority type
           Color color = const Color(0xFFFFD02D);
           Color bgColor = const Color(0xFFFFF6D4);
           if (stat.name.contains('Critical')) {
@@ -494,7 +478,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                // Linear Progress Line
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
                   child: LinearProgressIndicator(
@@ -512,7 +495,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     });
   }
 
-  // Bottom Navigation Bar Layout
   Widget _buildBottomNavigationBar(ThemeData theme, TextTheme textTheme) {
     final inactiveColor = textTheme.titleSmall?.color?.withValues(alpha: 0.5) ?? Colors.grey;
 
@@ -552,10 +534,10 @@ class AnalyticsView extends GetView<AnalyticsController> {
                     Get.offNamed(Routes.TODAY_TASKS);
                   },
                 ),
-                const SizedBox(width: 44), // Space for central FAB
+                const SizedBox(width: 44),
                 const IconButton(
                   icon: Icon(Icons.bar_chart_rounded, color: Color(0xFF5F33E1), size: 24),
-                  onPressed: null, // Already here
+                  onPressed: null,
                 ),
                 IconButton(
                   icon: Icon(Icons.person_rounded, color: inactiveColor, size: 24),
@@ -567,7 +549,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
             ),
           ),
 
-          // Central FAB (Add Task)
           Positioned(
             bottom: 36,
             child: GestureDetector(
@@ -601,7 +582,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-  // Helper Gradient Circles
   Widget _buildGradientCircle(double size, List<Color> colors) {
     final baseColor = colors[0];
     return Container(
